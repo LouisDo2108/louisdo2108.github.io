@@ -27,17 +27,8 @@
   onScroll();
   window.addEventListener("scroll", onScroll, { passive: true });
 
-  // ── Cursor glow + card spotlight (desktop only) ────────────
+  // ── Card spotlight (desktop only) ──────────────────────────
   if (finePointer && !reduceMotion) {
-    let raf = 0, mx = 0, my = 0;
-    window.addEventListener("pointermove", (e) => {
-      mx = e.clientX; my = e.clientY;
-      if (!raf) raf = requestAnimationFrame(() => {
-        document.body.style.setProperty("--mx", `${mx}px`);
-        document.body.style.setProperty("--my", `${my}px`);
-        raf = 0;
-      });
-    }, { passive: true });
     document.querySelectorAll(".card").forEach((card) => {
       card.addEventListener("pointermove", (e) => {
         const r = card.getBoundingClientRect();

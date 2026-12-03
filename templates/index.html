@@ -24,14 +24,8 @@
       </div>
     </div>
   </div>
-  <div class="hero-visual reveal" data-viz-group>
-    <canvas data-mode="retrieval" role="img" aria-label="Animated embedding space: image and caption embeddings drift when the encoder is updated on a new task, and the correct caption falls out of the image query's nearest neighbours."></canvas>
-    <div class="viz-hud" aria-hidden="true">
-      <span class="viz-pill mono" data-phase>task t · encoder after training</span>
-      <span class="viz-pill mono">R@1 <b data-metric="r1">100%</b></span>
-    </div>
-    <p class="visual-caption mono">{{ trans(key="fig0", lang=lang) | safe }}</p>
-    <div class="viz-tip mono" hidden></div>
+  <div class="hero-visual reveal">
+    <canvas data-blackhole aria-hidden="true"></canvas>
   </div>
 </section>
 
@@ -167,4 +161,5 @@
 
 {% block scripts %}
 <script src="{{ get_url(path='js/embedding-viz.js', cachebust=true) }}" defer></script>
+<script src="{{ get_url(path='js/blackhole.js', cachebust=true) }}" defer></script>
 {% endblock scripts %}

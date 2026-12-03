@@ -12,7 +12,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
-  <meta name="theme-color" content="#0b0d10">
+  <meta name="theme-color" content="#07060b">
   {%- block meta %}
   {%- set page_title = trans(key="name", lang=lang) -%}
   {%- set page_desc = config.description -%}
@@ -44,8 +44,6 @@
   {%- block head_extra %}{% endblock head_extra %}
 </head>
 <body class="{% block body_class %}{% endblock body_class %}">
-  <div class="bg-glow" aria-hidden="true"></div>
-  <div class="bg-grid" aria-hidden="true"></div>
   <a class="skip" href="#main">{{ trans(key="skip", lang=lang) }}</a>
 
   <header class="site-header">

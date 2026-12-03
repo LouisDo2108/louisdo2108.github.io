@@ -2,8 +2,8 @@
 //  Theme tokens — tweak colours here.
 // ─────────────────────────────────────────────────────────────
 :root {
-  --bg: #0b0d10;
-  --bg-elev: #111419;
+  --bg: #07060b;          // near-black with a violet cast
+  --bg-elev: #100c16;
   --surface: rgba(255, 255, 255, 0.025);
   --surface-hover: rgba(255, 255, 255, 0.045);
   --border: rgba(255, 255, 255, 0.08);
@@ -12,9 +12,10 @@
   --text-soft: #c4c9d0;
   --muted: #9198a3;
   --faint: #626a75;
-  --accent: #5eead4;      // teal
-  --accent-2: #a5b4fc;    // periwinkle
-  --accent-glow: rgba(94, 234, 212, 0.14);
+  --accent: #c8a2c8;      // soft lilac: links, kickers, highlights (~9:1 on --bg)
+  --accent-2: #9966cc;    // amethyst: buttons, large accents (~4.8:1, not for small text)
+  --plum: #4a1942;        // deep plum: borders and fills only, never text
+  --accent-glow: rgba(153, 102, 204, 0.16);
   --gold: #fcd34d;
 
   --font-sans: "Atkinson Hyperlegible Next", ui-sans-serif, system-ui, -apple-system, "Segoe UI", "PingFang HK", "Noto Sans HK", "Microsoft JhengHei", sans-serif;
@@ -50,9 +51,9 @@ body {
 }
 main { flex: 1; position: relative; z-index: 1; }
 img { max-width: 100%; height: auto; }
-a { color: var(--text); text-decoration-color: rgba(94, 234, 212, 0.4); text-underline-offset: 3px; transition: color .2s, text-decoration-color .2s; }
+a { color: var(--text); text-decoration-color: rgba(153, 102, 204, 0.4); text-underline-offset: 3px; transition: color .2s, text-decoration-color .2s; }
 a:hover { color: var(--accent); text-decoration-color: var(--accent); }
-::selection { background: rgba(94, 234, 212, 0.25); color: #fff; }
+::selection { background: rgba(153, 102, 204, 0.25); color: #fff; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
 h1, h2, h3, h4 { line-height: 1.2; letter-spacing: -0.02em; font-weight: 600; margin: 0; }
 p { margin: 0 0 1em; }
@@ -66,26 +67,6 @@ svg { width: 1em; height: 1em; flex: none; }
 
 .skip { position: absolute; left: -999px; top: 8px; background: var(--accent); color: #000; padding: 6px 12px; border-radius: 6px; z-index: 100; }
 .skip:focus { left: 12px; }
-
-// ─────────────────────────────────────────────────────────────
-//  Ambient background: soft cursor glow + faint grid
-// ─────────────────────────────────────────────────────────────
-.bg-glow {
-  position: fixed; inset: 0; pointer-events: none; z-index: 0;
-  background:
-    radial-gradient(600px circle at var(--mx, 70%) var(--my, -10%), rgba(94, 234, 212, 0.07), transparent 60%),
-    radial-gradient(900px circle at 10% -20%, rgba(165, 180, 252, 0.08), transparent 60%);
-  transition: background .2s linear;
-}
-.bg-grid {
-  position: fixed; inset: 0; pointer-events: none; z-index: 0;
-  background-image:
-    linear-gradient(rgba(255,255,255,0.028) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255,255,255,0.028) 1px, transparent 1px);
-  background-size: 56px 56px;
-  mask-image: radial-gradient(ellipse 80% 55% at 50% 0%, #000 30%, transparent 75%);
-  -webkit-mask-image: radial-gradient(ellipse 80% 55% at 50% 0%, #000 30%, transparent 75%);
-}
 
 // ─────────────────────────────────────────────────────────────
 //  Header / nav
@@ -132,8 +113,8 @@ svg { width: 1em; height: 1em; flex: none; }
   padding: 6px 12px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface);
   margin-bottom: 26px;
 }
-.pulse { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 0 rgba(94,234,212,.6); animation: pulse 2.6s infinite; }
-@keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(94,234,212,.55); } 70% { box-shadow: 0 0 0 9px rgba(94,234,212,0); } 100% { box-shadow: 0 0 0 0 rgba(94,234,212,0); } }
+.pulse { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 0 rgba(153, 102, 204,.6); animation: pulse 2.6s infinite; }
+@keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(153, 102, 204,.55); } 70% { box-shadow: 0 0 0 9px rgba(153, 102, 204,0); } 100% { box-shadow: 0 0 0 0 rgba(153, 102, 204,0); } }
 
 .card {
   position: relative; display: block;
@@ -148,7 +129,7 @@ svg { width: 1em; height: 1em; flex: none; }
 // spotlight that follows the cursor (position set by site.js)
 .card::before {
   content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0;
-  background: radial-gradient(380px circle at var(--x, 50%) var(--y, 50%), rgba(94, 234, 212, 0.08), transparent 45%);
+  background: radial-gradient(380px circle at var(--x, 50%) var(--y, 50%), rgba(153, 102, 204, 0.08), transparent 45%);
   transition: opacity .3s;
 }
 .card:hover { border-color: var(--border-strong); background: var(--surface-hover); }
@@ -164,7 +145,7 @@ a.card:hover { transform: translateY(-2px); color: inherit; }
 }
 .btn:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-glow); }
 .btn-primary { background: var(--text); color: var(--bg); border-color: var(--text); }
-.btn-primary:hover { background: var(--accent); border-color: var(--accent); color: var(--bg); box-shadow: 0 8px 30px -8px rgba(94, 234, 212, 0.55); }
+.btn-primary:hover { background: var(--accent); border-color: var(--accent); color: var(--bg); box-shadow: 0 8px 30px -8px rgba(153, 102, 204, 0.55); }
 .btn svg { transition: transform .25s var(--ease); }
 .btn:hover svg { transform: translate(2px, -2px); }
 
@@ -174,7 +155,7 @@ a.card:hover { transform: translateY(-2px); color: inherit; }
   border: 1px solid var(--border); background: rgba(255,255,255,0.02);
   transition: border-color .2s, color .2s, transform .2s var(--ease);
 }
-.chip:hover { border-color: rgba(94, 234, 212, 0.45); color: var(--text); transform: translateY(-1px); }
+.chip:hover { border-color: rgba(153, 102, 204, 0.45); color: var(--text); transform: translateY(-1px); }
 .tags li { font-family: var(--font-mono); font-size: 0.74rem; color: var(--muted); }
 .tags a { color: var(--muted); text-decoration: none; }
 .tags a:hover { color: var(--accent); }
@@ -211,12 +192,8 @@ a.card:hover { transform: translateY(-2px); color: inherit; }
 
 .hero-visual {
   position: relative; aspect-ratio: 1; width: 100%; max-width: 460px; justify-self: end;
-  border-radius: 24px; border: 1px solid var(--border);
-  background: radial-gradient(circle at 50% 45%, rgba(94,234,212,0.05), transparent 65%), var(--surface);
-  overflow: hidden;
 }
 .hero-visual canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-.visual-caption { position: absolute; left: 14px; bottom: 10px; margin: 0; color: var(--faint); font-size: 0.7rem; pointer-events: none; }
 
 @media (max-width: 860px) {
   .hero { grid-template-columns: 1fr; padding: 56px 0 40px; min-height: 0; gap: 36px; }
@@ -318,8 +295,6 @@ a.card:hover { transform: translateY(-2px); color: inherit; }
 .now-block { padding-top: 0; }
 .now-text { max-width: 760px; margin: 0; color: var(--text-soft); font-size: 1.05rem; line-height: 1.7; }
 .viz-caption .viz-credit { display: block; margin-top: 10px; font-size: 0.85rem; color: var(--muted); }
-.visual-caption a { pointer-events: auto; color: inherit; text-decoration: underline; text-underline-offset: 2px; }
-.visual-caption a:hover { color: var(--text-soft); }
 @media (max-width: 760px) {
   .viz-panels { grid-template-columns: 1fr; }
   .viz-phase { margin-left: 0; width: 100%; }
@@ -338,7 +313,7 @@ a.card:hover { transform: translateY(-2px); color: inherit; }
 .pub-venue { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
 .venue-tag {
   font-family: var(--font-mono); font-size: 0.76rem; font-weight: 500; color: var(--accent);
-  padding: 3px 9px; border-radius: 6px; background: rgba(94, 234, 212, 0.08); border: 1px solid rgba(94, 234, 212, 0.22);
+  padding: 3px 9px; border-radius: 6px; background: rgba(153, 102, 204, 0.08); border: 1px solid rgba(153, 102, 204, 0.22);
 }
 .award { font-size: 0.76rem; color: var(--gold); font-family: var(--font-mono); line-height: 1.4; }
 .pub-title { font-size: 1.06rem; font-weight: 600; line-height: 1.4; margin-bottom: 6px; letter-spacing: -0.01em; }
@@ -390,7 +365,7 @@ a.card:hover { transform: translateY(-2px); color: inherit; }
 //  About
 // ─────────────────────────────────────────────────────────────
 .about-head { display: flex; gap: 28px; align-items: center; max-width: none; }
-.avatar { width: 132px; height: 132px; border-radius: 50%; object-fit: cover; border: 1px solid var(--border-strong); box-shadow: 0 0 0 6px rgba(94,234,212,0.06), 0 20px 50px -20px rgba(94,234,212,0.4); }
+.avatar { width: 132px; height: 132px; border-radius: 50%; object-fit: cover; border: 1px solid var(--border-strong); box-shadow: 0 0 0 6px rgba(153, 102, 204,0.06), 0 20px 50px -20px rgba(153, 102, 204,0.4); }
 @media (max-width: 600px) { .about-head { flex-direction: column; align-items: flex-start; } .avatar { width: 96px; height: 96px; } }
 .about-grid { display: grid; grid-template-columns: 1fr 300px; gap: 56px; margin-top: 12px; }
 @media (max-width: 860px) { .about-grid { grid-template-columns: 1fr; gap: 32px; } }
@@ -445,7 +420,7 @@ a.card:hover { transform: translateY(-2px); color: inherit; }
 .prose h3 { font-size: 1.2rem; margin-top: 1.8em; }
 .prose h4 { font-size: 1.02rem; margin-top: 1.5em; color: var(--accent-2); }
 .prose strong { color: var(--text); font-weight: 600; }
-.prose a { color: var(--accent); text-decoration-color: rgba(94,234,212,.35); }
+.prose a { color: var(--accent); text-decoration-color: rgba(153, 102, 204,.35); }
 .prose a:hover { text-decoration-color: var(--accent); }
 .prose ul, .prose ol { padding-left: 1.3em; }
 .prose li { margin: .35em 0; }
@@ -521,9 +496,9 @@ pre:hover .copy-btn, .copy-btn:focus { opacity: 1; }
 .digest-revision .venue-tag { color: var(--gold); background: rgba(252, 211, 77, 0.08); border-color: rgba(252, 211, 77, 0.28); }
 .zotero-flag {
   font-family: var(--font-mono); font-size: 0.7rem; color: var(--accent-2); line-height: 1.4;
-  padding: 2px 8px; border: 1px dashed rgba(165, 180, 252, 0.45); border-radius: 6px;
+  padding: 2px 8px; border: 1px dashed rgba(200, 162, 200, 0.45); border-radius: 6px;
 }
-.zotero-flag.added { color: var(--accent); border-style: solid; border-color: rgba(94, 234, 212, 0.35); }
+.zotero-flag.added { color: var(--accent); border-style: solid; border-color: rgba(153, 102, 204, 0.35); }
 .digest-fig { grid-column: 2; margin: 2px 0 0; }
 .digest-fig a { display: block; background: #fff; border-radius: var(--radius-sm); padding: 10px; border: 1px solid var(--border); }
 .digest-fig img { display: block; width: 100%; max-height: 360px; object-fit: contain; }

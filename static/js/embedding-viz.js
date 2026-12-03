@@ -30,7 +30,7 @@
       "A painting of a woman's face in blue and green (…)", "A portrait of a lady in a garden (…)",
       "A woman reading by the window (…)", "An old photo of a woman smiling (…)",
       "A woman holding an umbrella (…)"] },
-    { name: "child", rgb: [94, 234, 212], c: [0.98, 0.29], task: 0, caps: [
+    { name: "child", rgb: [125, 211, 252], c: [0.98, 0.29], task: 0, caps: [
       "A child running on the beach (…)", "A boy flying a red kite (…)",
       "Two kids reading a picture book (…)", "A toddler with a balloon (…)",
       "A girl drawing with crayons (…)", "A child in a yellow raincoat (…)",
@@ -322,7 +322,7 @@
       this.drawQuery(q, time);
       const pred = nearestCentroid(M.cents, q.pos[0], q.pos[1]), ok = pred === q.k;
       this.label(this.sx(q.pos) + 14, this.sy(q.pos) - 12,
-        `pred: ${CONCEPTS[pred].name} ${ok ? "✓" : "✗"}`, ok ? [94, 234, 212] : [251, 113, 133]);
+        `pred: ${CONCEPTS[pred].name} ${ok ? "✓" : "✗"}`, ok ? [200, 162, 200] : [251, 113, 133]);
     }
 
     drawRetrieval(time) {
@@ -371,14 +371,14 @@
       });
       this.label(px + this.size * 3.4, py + this.size * 4.6,
         hit ? "✓ correct caption @1" : "✗ correct caption lost",
-        hit ? [94, 234, 212] : [251, 113, 133]);
+        hit ? [200, 162, 200] : [251, 113, 133]);
     }
 
     badge(x, y, text, good) {
       const { ctx } = this;
-      ctx.fillStyle = good ? "rgba(94,234,212,0.95)" : "rgba(231,233,236,0.92)";
+      ctx.fillStyle = good ? "rgba(200,162,200,0.95)" : "rgba(231,233,236,0.92)";
       ctx.beginPath(); ctx.arc(x, y, 7, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = "#0b0d10"; ctx.font = '600 9.5px "JetBrains Mono", monospace';
+      ctx.fillStyle = "#07060b"; ctx.font = '600 9.5px "JetBrains Mono", monospace';
       ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(text, x, y + 0.5);
       ctx.textBaseline = "alphabetic";
     }
@@ -388,7 +388,7 @@
       ctx.font = FONT; ctx.textAlign = "left";
       const w = ctx.measureText(text).width + 12;
       x = Math.min(Math.max(x, 6), this.W - w - 6); y = Math.min(Math.max(y, 16), this.H - 8);
-      ctx.fillStyle = "rgba(11,13,16,0.78)"; ctx.strokeStyle = rgba(rgb, 0.45); ctx.lineWidth = 1;
+      ctx.fillStyle = "rgba(7,6,11,0.78)"; ctx.strokeStyle = rgba(rgb, 0.45); ctx.lineWidth = 1;
       ctx.beginPath(); ctx.roundRect ? ctx.roundRect(x, y - 13, w, 19, 5) : ctx.rect(x, y - 13, w, 19);
       ctx.fill(); ctx.stroke();
       ctx.fillStyle = rgba(rgb, 1); ctx.fillText(text, x + 6, y);
