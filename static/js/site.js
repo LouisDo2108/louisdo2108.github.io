@@ -79,6 +79,35 @@
     window.addEventListener("scroll", update, { passive: true });
     window.addEventListener("resize", update);
   }
+  // ── Table of contents: open on wide screens, fold subsections ──
+  const toc = document.querySelector("[data-toc]");
+  const wide = window.matchMedia("(min-width: 1081px)");
+  if (toc) {
+    // Wide screens: open unless the reader collapsed it last time (remembered per browser).
+    const layout = toc.closest(".post-layout");
+    let collapsed = false;
+    try { collapsed = localStorage.getItem("toc-collapsed") === "1"; } catch (_) {}
+    toc.open = wide.matches && !collapsed;
+    const sync = () => layout?.classList.toggle("toc-collapsed", wide.matches && !toc.open);
+    sync();
+    toc.addEventListener("toggle", () => {
+      sync();
+      if (wide.matches) { try { localStorage.setItem("toc-collapsed", toc.open ? "0" : "1"); } catch (_) {} }
+    });
+    wide.addEventListener("change", sync);
+    toc.querySelectorAll(".toc-fold").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const li = btn.closest("li");
+        const open = !li.classList.contains("open");
+        li.classList.toggle("open", open);
+        btn.setAttribute("aria-expanded", String(open));
+      });
+    });
+    // On narrow screens the TOC sits above the article; close it after jumping.
+    toc.addEventListener("click", (e) => {
+      if (!wide.matches && e.target.closest("a")) toc.open = false;
+    });
+  }
   const tocLinks = document.querySelectorAll(".toc a");
   if (tocLinks.length && "IntersectionObserver" in window) {
     const map = new Map();
@@ -90,7 +119,12 @@
       entries.forEach((e) => {
         if (e.isIntersecting) {
           tocLinks.forEach((a) => a.classList.remove("active"));
-          map.get(e.target)?.classList.add("active");
+          const link = map.get(e.target);
+          link?.classList.add("active");
+          // Unfold the section being read; fold the one we left (unless pinned open).
+          const section = link?.closest(".toc > ol > li");
+          document.querySelectorAll(".toc > ol > li.current").forEach((li) => li !== section && li.classList.remove("current"));
+          section?.classList.add("current");
         }
       });
     }, { rootMargin: "-80px 0px -70% 0px" });

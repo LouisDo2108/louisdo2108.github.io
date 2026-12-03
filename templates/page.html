@@ -20,7 +20,8 @@
     <div class="post-info mono">
       <time datetime="{{ page.date }}">{{ page.date | date(format="%B %d, %Y") }}</time>
       <span>·</span><span>{{ page.reading_time }} min read</span>
-      {%- if page.updated %}<span>·</span><span>updated {{ page.updated | date(format="%b %Y") }}</span>{% endif %}
+      {%- if page.updated %}<span>·</span><span>updated <time datetime="{{ page.updated }}">{{ page.updated | date(format="%B %d, %Y") }}</time></span>{% endif %}
+      {%- if config.extra.repo %}<span>·</span><a class="post-history" href="{{ config.extra.repo }}/commits/main/content/{{ page.relative_path }}" target="_blank" rel="noopener" title="Every change to this post, on GitHub">history</a>{% endif %}
     </div>
     {%- if page.taxonomies.tags %}
     <ul class="tags">{% for t in page.taxonomies.tags %}<li><a href="{{ get_taxonomy_url(kind='tags', name=t) }}">#{{ t }}</a></li>{% endfor %}</ul>
@@ -53,25 +54,29 @@
 </article>
 
 {%- if page.toc and page.extra.toc | default(value=true) %}
-<aside class="toc" aria-label="Table of contents">
-  <p class="mono toc-title">On this page</p>
+<details class="toc" aria-label="Table of contents" data-toc>
+  <summary class="mono toc-title">On this page</summary>
   <ol>
     {%- for h in page.toc %}
-    <li><a href="#{{ h.id }}">{{ h.title }}</a>
+    <li{% if h.children %} class="has-children"{% endif %}>
+      <div class="toc-row">
+        <a href="#{{ h.id }}">{{ h.title }}</a>
+        {%- if h.children %}<button type="button" class="toc-fold" aria-expanded="false" aria-label="Show subsections"></button>{% endif %}
+      </div>
       {%- if h.children %}
       <ol>{% for c in h.children %}<li><a href="#{{ c.id }}">{{ c.title }}</a></li>{% endfor %}</ol>
       {%- endif %}
     </li>
     {%- endfor %}
   </ol>
-</aside>
+</details>
 {%- endif %}
 {% endblock content %}
 
 {% block scripts %}
 {%- if page.extra.math | default(value=false) %}
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"
-  onload="renderMathInElement(document.querySelector('.prose'),{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]})"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+<script defer src="{{ get_url(path='js/math.js', cachebust=true) }}"></script>
 {%- endif %}
 {% endblock scripts %}

@@ -18,6 +18,7 @@ taxonomies = [
 [markdown]
 highlight_code = true
 highlight_theme = "css"
+extra_syntaxes_and_themes = ["syntaxes"]   # adds the plain "math" fence language
 highlight_themes_css = [
   { theme = "one-dark", filename = "syntax.css" },
 ]
@@ -132,6 +133,7 @@ footer_built = "Built with <a href=\"https://www.getzola.org\" target=\"_blank\"
 rss = "Atom feed"
 
 [extra]
+repo = "https://github.com/LouisDo2108/louisdo2108.github.io"   # used for each post's "history" link
 # Everything below is used by the templates. Edit freely.
 name = "Tuan-Luc Huynh"
 nickname = "Louis Do"
