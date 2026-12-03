@@ -397,20 +397,55 @@ a.card:hover { transform: translateY(-2px); color: inherit; }
 .progress span { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--accent), var(--accent-2)); box-shadow: 0 0 10px var(--accent); }
 
 .post-layout { display: grid; grid-template-columns: minmax(0, var(--readw)) 220px; gap: 64px; justify-content: center; max-width: 1100px; }
-@media (max-width: 1080px) { .post-layout { grid-template-columns: minmax(0, var(--readw)); } .toc { display: none; } }
+@media (max-width: 1080px) { .post-layout { grid-template-columns: minmax(0, var(--readw)); } }
 .post-head { padding: 64px 0 32px; border-bottom: 1px solid var(--border); margin-bottom: 36px; }
 .post-head h1 { font-size: clamp(2rem, 4.4vw, 2.75rem); letter-spacing: -0.03em; margin-bottom: 14px; }
 .post-desc { color: var(--text-soft); font-size: 1.12rem; font-family: var(--font-serif); font-style: italic; }
 .post-info { display: flex; flex-wrap: wrap; gap: 8px; color: var(--muted); margin-bottom: 14px; }
+.post-history { color: var(--muted); text-decoration-color: var(--border-strong); }
+.post-history:hover { color: var(--accent); }
 
-.toc { position: sticky; top: 96px; align-self: start; margin-top: 72px; max-height: calc(100vh - 120px); overflow: auto; font-size: 0.84rem; }
-.toc-title { color: var(--faint); text-transform: uppercase; letter-spacing: .08em; font-size: 0.7rem; margin-bottom: 12px; }
+// Table of contents: a <details> box. Sticky sidebar on wide screens (open by default),
+// a collapsed box above the article on narrow ones. Subsections fold; the section
+// being read unfolds itself.
+.toc { position: sticky; top: 96px; align-self: start; margin-top: 72px; max-height: calc(100vh - 120px); overflow: auto; font-size: 0.84rem; scrollbar-width: thin; }
+.toc-title { color: var(--faint); text-transform: uppercase; letter-spacing: .08em; font-size: 0.7rem; margin-bottom: 12px; cursor: pointer; list-style: none; display: flex; align-items: center; gap: 8px; user-select: none; }
+.toc-title::-webkit-details-marker { display: none; }
+.toc-title::after { content: ""; width: 6px; height: 6px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(-45deg); transition: transform .2s; }
+.toc[open] > .toc-title::after { transform: rotate(45deg); }
+.toc-title:hover { color: var(--text-soft); }
 .toc ol { list-style: none; margin: 0; padding: 0; border-left: 1px solid var(--border); }
-.toc ol ol { border: 0; padding-left: 12px; }
+.toc ol ol { border: 0; padding-left: 12px; display: none; }
+.toc li.open > ol, .toc li.current > ol { display: block; }
+.toc-row { display: flex; align-items: flex-start; }
+.toc-row a { flex: 1; }
 .toc a { display: block; padding: 4px 0 4px 14px; margin-left: -1px; border-left: 1px solid transparent; color: var(--muted); text-decoration: none; line-height: 1.4; transition: color .2s, border-color .2s; }
 .toc a:hover { color: var(--text); }
 .toc a.active { color: var(--accent); border-left-color: var(--accent); }
+.toc li.current > .toc-row a:not(.active) { color: var(--text-soft); }
 .toc ol ol a { border-left: 0; padding-left: 14px; font-size: 0.8rem; }
+.toc-fold { flex: none; width: 24px; height: 24px; margin-top: 2px; border: 0; border-radius: 6px; background: none; color: var(--faint); cursor: pointer; display: grid; place-items: center; }
+.toc-fold::before { content: ""; width: 5px; height: 5px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(-45deg); transition: transform .2s; }
+.toc-fold[aria-expanded="true"]::before { transform: rotate(45deg); }
+.toc-fold:hover { color: var(--text); background: var(--surface-hover); }
+.toc .katex { font-size: 1em; }
+// Collapsed on wide screens: the sidebar column goes away, the article centres,
+// and the TOC shrinks to a small pill pinned under the header.
+@media (min-width: 1081px) {
+  .post-layout.toc-collapsed { grid-template-columns: minmax(0, var(--readw)); }
+  .toc-collapsed .toc { position: fixed; top: 84px; right: 24px; margin: 0; padding: 7px 14px; z-index: 20;
+    border: 1px solid var(--border-strong); border-radius: 999px; background: var(--bg-elev); }
+  .toc-collapsed .toc-title { margin: 0; }
+  .toc-collapsed .toc-title:hover { color: var(--accent); }
+}
+@media (max-width: 1080px) {
+  .toc { order: -1; position: static; max-height: none; margin: 24px 0 0; padding: 12px 16px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface); }
+  .toc-title { margin: 0; }
+  .toc[open] > .toc-title { margin-bottom: 12px; }
+}
+// KaTeX: long display equations scroll sideways instead of overflowing the column.
+.math-display { overflow-x: auto; overflow-y: hidden; padding: 4px 0; margin: 1.2em 0; }
+.math-display .katex-display { margin: 0; }
 
 .prose { font-size: 1.04rem; line-height: 1.8; color: var(--text-soft); }
 .prose > * + * { margin-top: 1.15em; }

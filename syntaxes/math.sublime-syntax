@@ -1,0 +1,9 @@
+%YAML 1.2
+---
+# Plain-text "math" language so ```math fences build without warnings.
+# The fences hold LaTeX that static/js/math.js renders with KaTeX.
+name: Math
+file_extensions: [math]
+scope: text.math
+contexts:
+  main: []

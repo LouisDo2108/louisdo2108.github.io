@@ -38,10 +38,11 @@ Create `content/posts/my-note/index.md`:
 title = "My note"
 description = "One-line summary shown in lists and link previews."
 date = 2026-11-13
+# updated = 2026-12-04   # set when the content really changes (not typo fixes); shown next to the date and used by the feed
 [taxonomies]
 tags = ["retrieval", "notes"]
 [extra]
-math = true      # enable KaTeX: $inline$ and $$display$$
+math = true      # enable KaTeX (see "Math" below)
 # toc = false    # hide the table of contents
 # cite = false   # hide the "cite this note" box
 +++
@@ -53,6 +54,19 @@ Intro paragraph shown in the list.
 ## First section
 ...
 ```
+
+Math (needs `math = true`): Markdown eats LaTeX (`_` turns into italics, `\,` loses
+its backslash), so put formulas where Markdown leaves them alone:
+
+````
+Inline: the Lorentz factor `$\gamma_{\mathbf{x}} = x_{\text{time}}$` grows ...
+
+```math
+\boldsymbol{\mu} = \frac{\sum_i w_i\,\mathbf{x}_i}{\lVert \sum_i w_i\,\mathbf{x}_i \rVert_{\mathcal{L}}}
+```
+````
+
+Bare `$x$` and `$$...$$` still render, but only for formulas without `_`, `*` or `\` punctuation.
 
 Shortcodes:
 
