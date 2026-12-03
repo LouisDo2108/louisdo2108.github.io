@@ -133,7 +133,6 @@ footer_built = "Built with <a href=\"https://www.getzola.org\" target=\"_blank\"
 rss = "Atom feed"
 
 [extra]
-repo = "https://github.com/LouisDo2108/louisdo2108.github.io"   # used for each post's "history" link
 # Everything below is used by the templates. Edit freely.
 name = "Tuan-Luc Huynh"
 nickname = "Louis Do"

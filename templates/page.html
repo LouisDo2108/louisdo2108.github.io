@@ -21,7 +21,6 @@
       <time datetime="{{ page.date }}">{{ page.date | date(format="%B %d, %Y") }}</time>
       <span>·</span><span>{{ page.reading_time }} min read</span>
       {%- if page.updated %}<span>·</span><span>updated <time datetime="{{ page.updated }}">{{ page.updated | date(format="%B %d, %Y") }}</time></span>{% endif %}
-      {%- if config.extra.repo %}<span>·</span><a class="post-history" href="{{ config.extra.repo }}/commits/main/content/{{ page.relative_path }}" target="_blank" rel="noopener" title="Every change to this post, on GitHub">history</a>{% endif %}
     </div>
     {%- if page.taxonomies.tags %}
     <ul class="tags">{% for t in page.taxonomies.tags %}<li><a href="{{ get_taxonomy_url(kind='tags', name=t) }}">#{{ t }}</a></li>{% endfor %}</ul>
