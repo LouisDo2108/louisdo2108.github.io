@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <script>document.documentElement.classList.add("js")</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#07060b">
+  <title>Week 49 · 30 Nov – 6 Dec 2026 · Tuan-Luc Huynh</title>
+  <meta name="description" content="Paper digest for 2026-W49: open multimodal embedders and rerankers, GPU sparse retrieval, simulated environments for deep research RL, stable off-policy sequence-level RL and multimodal reasoning without paired data.">
+  <meta property="og:title" content="Week 49 · 30 Nov – 6 Dec 2026 · Tuan-Luc Huynh">
+  <meta property="og:description" content="Paper digest for 2026-W49: open multimodal embedders and rerankers, GPU sparse retrieval, simulated environments for deep research RL, stable off-policy sequence-level RL and multimodal reasoning without paired data.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https:&#x2F;&#x2F;louisdo2108.github.io&#x2F;digest&#x2F;2026-w49&#x2F;">
+  <meta property="og:image" content="https://louisdo2108.github.io/avatar.png">
+  <meta name="twitter:card" content="summary">
+  <link rel="canonical" href="https:&#x2F;&#x2F;louisdo2108.github.io&#x2F;digest&#x2F;2026-w49&#x2F;">
+  <link rel="icon" type="image/svg+xml" href="https://louisdo2108.github.io/icons/penguin.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="https://louisdo2108.github.io/icons/penguin-32.png">
+  <link rel="apple-touch-icon" href="https://louisdo2108.github.io/icons/penguin-180.png">
+  <link rel="alternate" type="application/atom+xml" title="Tuan-Luc Huynh" href="https://louisdo2108.github.io/atom.xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="https://louisdo2108.github.io/main.css?h=a5e4da719222c7815b17">
+  <link rel="stylesheet" href="https://louisdo2108.github.io/syntax.css">
+</head>
+<body class="">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <nav class="nav container">
+      <a class="brand" href="https://louisdo2108.github.io/"><span class="brand-name">Louis Do</span></a>
+      <ul class="nav-links">
+        <li><a href="https://louisdo2108.github.io/publications/">Research</a></li>
+        <li><a href="https://louisdo2108.github.io/posts/">Writing</a></li>
+        <li><a href="https://louisdo2108.github.io/digest/" class="active" aria-current="page">Digest</a></li>
+        <li><a href="https://louisdo2108.github.io/about/">About</a></li>
+        <li><a class="nav-lang" href="https://louisdo2108.github.io/zh-hk/" hreflang="zh-Hant-HK" lang="zh-Hant-HK" aria-label="廣東話版本" title="廣東話版本">粵</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main" class="container">
+<header class="page-head">
+  <p class="kicker mono reveal">// weekly digest · 2026-W49</p>
+  <h1 class="reveal">Week 49 · 30 Nov – 6 Dec 2026</h1>
+  <p class="digest-meta mono muted reveal">5 new papers · 3 to revise · Mon 30 Nov – Sun 06 Dec 2026</p>
+  <p class="digest-ai small muted reveal">Curated weekly with AI assistance. Summaries can contain mistakes, so check the paper before citing. Figures are reproduced for review with credit to the authors; <a href="mailto:louisdo2108@gmail.com">contact me</a> to have one removed.</p>
+  <div class="page-lede reveal"><p><span class="mono digest-trend-label">trend of the week —</span> Retrieval infrastructure is being rebuilt for agents: open embed-and-rerank families that cut agent token use, BM25 and SPLADE served from a GPU in tens of microseconds, and deep research agents trained against simulated local search instead of live web APIs. On the RL side, the focus has shifted from new objectives to making off-policy, mismatched-sampler training stable enough to scale.</p></div>
+</header>
+<section class="year-group digest-revision">
+  <h2 class="year mono">Revision · fundamentals worth re-reading</h2>
+  <div class="pub-list">
+<article class="pub digest-paper has-figure reveal">
+  <div class="pub-venue">
+    <span class="venue-tag">SIGIR 2022</span>
+  </div>
+  <div class="pub-body">
+    <h3 class="pub-title"><a href="https:&#x2F;&#x2F;arxiv.org&#x2F;pdf&#x2F;2205.04733" target="_blank" rel="noopener">From Distillation to Hard Negative Sampling: Making Sparse Neural IR Models More Effective</a></h3>
+    <p class="pub-authors">Naver Labs Europe, Sorbonne Université</p><p class="pub-venue-full">International ACM SIGIR Conference on Research and Development in Information Retrieval</p><p class="pub-tldr">SPLADE++: distillation and hard negatives that made learned sparse retrieval competitive with dense models; FlashRetrieve this week serves exactly these SPLADE-v3-style indexes on a GPU.</p>
+    <div class="pub-links"><a class="chip-link" href="https:&#x2F;&#x2F;arxiv.org&#x2F;pdf&#x2F;2205.04733" target="_blank" rel="noopener">pdf</a><a class="chip-link" href="https:&#x2F;&#x2F;arxiv.org&#x2F;abs&#x2F;2205.04733" target="_blank" rel="noopener">arxiv</a><a class="chip-link" href="https:&#x2F;&#x2F;github.com&#x2F;naver&#x2F;splade" target="_blank" rel="noopener">code</a>
+    </div>
+  </div>
+  <figure class="digest-fig">
+    <a href="https:&#x2F;&#x2F;louisdo2108.github.io&#x2F;digest&#x2F;2026-w49&#x2F;splade-pp.png" target="_blank" rel="noopener" title="Open full size">
+      <img src="https:&#x2F;&#x2F;louisdo2108.github.io&#x2F;digest&#x2F;2026-w49&#x2F;splade-pp.png" alt="Figure 1: MRR@10 on MS MARCO dev against FLOPS for all training scenarios, averaged over three seeds." loading="lazy">
+    </a><figcaption>Figure 1: MRR@10 on MS MARCO dev against FLOPS for all training scenarios, averaged over three seeds. <span class="digest-fig-src">Source: the paper · CC BY-NC-SA 4.0.</span></figcaption>
+  </figure>
+</article>
+
+<article class="pub digest-paper reveal">
+  <div class="pub-venue">
+    <span class="venue-tag">arXiv 2025</span>
+  </div>
+  <div class="pub-body">
+    <h3 class="pub-title"><a href="https:&#x2F;&#x2F;arxiv.org&#x2F;pdf&#x2F;2507.18071" target="_blank" rel="noopener">Group Sequence Policy Optimization</a></h3>
+    <p class="pub-authors">Qwen Team, Alibaba</p><p class="pub-venue-full">arXiv preprint</p><p class="pub-tldr">GSPO moved importance ratios and clipping from tokens to whole sequences, which stabilised MoE RL without routing replay; this week&#x27;s SeqSC is built to fix the drift that remains in GSPO-style training.</p>
+    <div class="pub-links"><a class="chip-link" href="https:&#x2F;&#x2F;arxiv.org&#x2F;pdf&#x2F;2507.18071" target="_blank" rel="noopener">pdf</a><a class="chip-link" href="https:&#x2F;&#x2F;arxiv.org&#x2F;abs&#x2F;2507.18071" target="_blank" rel="noopener">arxiv</a>
+    </div>
+  </div>
+</article>
+
+<article class="pub digest-paper has-figure reveal">
+  <div class="pub-venue">
+    <span class="venue-tag">ICML 2024</span>
+  </div>
+  <div class="pub-body">
+    <h3 class="pub-title"><a href="https:&#x2F;&#x2F;raw.githubusercontent.com&#x2F;mlresearch&#x2F;v235&#x2F;main&#x2F;assets&#x2F;huh24a&#x2F;huh24a.pdf" target="_blank" rel="noopener">The Platonic Representation Hypothesis</a></h3>
+    <p class="pub-authors">MIT</p><p class="pub-venue-full">International Conference on Machine Learning (PMLR 235)</p><p class="pub-tldr">Argues that representations from different models and modalities converge as models scale; Platonic Reasoning this week turns that idea into a recipe for reasoning about unpaired modalities.</p>
+    <div class="pub-links"><a class="chip-link" href="https:&#x2F;&#x2F;raw.githubusercontent.com&#x2F;mlresearch&#x2F;v235&#x2F;main&#x2F;assets&#x2F;huh24a&#x2F;huh24a.pdf" target="_blank" rel="noopener">pdf</a><a class="chip-link" href="https:&#x2F;&#x2F;proceedings.mlr.press&#x2F;v235&#x2F;huh24a.html" target="_blank" rel="noopener">proceedings</a><a class="chip-link" href="https:&#x2F;&#x2F;arxiv.org&#x2F;abs&#x2F;2405.07987" target="_blank" rel="noopener">arxiv</a><a class="chip-link" href="https:&#x2F;&#x2F;github.com&#x2F;minyoungg&#x2F;platonic-rep" target="_blank" rel="noopener">code</a>
+    </div>
+  </div>
+  <figure class="digest-fig">
+    <a href="https:&#x2F;&#x2F;louisdo2108.github.io&#x2F;digest&#x2F;2026-w49&#x2F;platonic-rep.png" target="_blank" rel="noopener" title="Open full size">
+      <img src="https:&#x2F;&#x2F;louisdo2108.github.io&#x2F;digest&#x2F;2026-w49&#x2F;platonic-rep.png" alt="Figure 1: Images and text are projections of a common underlying reality; representation learners are conjectured to con…" loading="lazy">
+    </a><figcaption>Figure 1: Images and text are projections of a common underlying reality; representation learners are conjectured to converge on a shared representation of it. <span class="digest-fig-src">Source: the paper · CC BY 4.0.</span></figcaption>
+  </figure>
+</article>
+
+  </div>
+</section>
+<section class="year-group">
+  <h2 class="year mono">Retrieval &amp; recommendation</h2>
+  <div class="pub-list">
+<article class="pub digest-paper has-figure reveal">
+  <div class="pub-venue">
+    <span class="venue-tag">arXiv 2026</span>
+  </div>
+  <div class="pub-body">
+    <h3 class="pub-title"><a href="https:&#x2F;&#x2F;arxiv.org&#x2F;pdf&#x2F;2612.02850" target="_blank" rel="noopener">Nemotron 3.5 Embed and Rerank: Open State-of-the-Art Models for Multimodal and Multilingual Retrieval</a></h3>
+    <p class="pub-authors">NVIDIA</p><p class="pub-venue-full">arXiv preprint</p><p class="pub-tldr">Open 8B and 1B embedders and rerankers for multilingual text and document images; the multimodal embedders keep the text embeddings of Nemotron 3 Embed, and the family reports state of the art on RTEB, ViDoRe v3 (single-vector) and ViDoRe v3.1 reranking.</p><p class="digest-use"><span class="mono">use it now →</span> Weights allow commercial use and the 3.5 image embedder is compatible with existing Nemotron 3 text indexes, so you can add page-image retrieval plus a reranker without re-indexing text; the paper also reports reranking reduces agent token usage.</p>
+    <div class="pub-links"><a class="chip-link" href="https:&#x2F;&#x2F;arxiv.org&#x2F;pdf&#x2F;2612.02850" target="_blank" rel="noopener">pdf</a><a class="chip-link" href="https:&#x2F;&#x2F;arxiv.org&#x2F;abs&#x2F;2612.02850" target="_blank" rel="noopener">arxiv</a>
+    </div>
+  </div>
+  <figure class="digest-fig">
+    <a href="https:&#x2F;&#x2F;louisdo2108.github.io&#x2F;digest&#x2F;2026-w49&#x2F;nemotron-35-embed.png" target="_blank" rel="noopener" title="Open full size">
+      <img src="https:&#x2F;&#x2F;louisdo2108.github.io&#x2F;digest&#x2F;2026-w49&#x2F;nemotron-35-embed.png" alt="Figure 2: Model development and training paths: Nemotron 3 Embed is the text foundation, the 1B variant comes from itera…" loading="lazy">
+    </a><figcaption>Figure 2: Model development and training paths: Nemotron 3 Embed is the text foundation, the 1B variant comes from iterative pruning and distillation, and Nemotron 3.5 Embed keeps the frozen language backbones. <span class="digest-fig-src">Source: the paper · CC BY 4.0.</span></figcaption>
+  </figure>
+</article>
+
+<article class="pub digest-paper reveal">
+  <div class="pub-venue">
+    <span class="venue-tag">arXiv 2026</span>
+  </div>
+  <div class="pub-body">
+    <h3 class="pub-title"><a href="https:&#x2F;&#x2F;arxiv.org&#x2F;pdf&#x2F;2612.04332" target="_blank" rel="noopener">FlashRetrieve: Ultrafast and High-Throughput Sparse Retrieval using GPU Acceleration</a></h3>
+    <p class="pub-authors">University of Glasgow, Bauhaus-Universität Weimar, Seltz, University of Pisa</p><p class="pub-venue-full">arXiv preprint</p><p class="pub-tldr">Exact top-k sparse retrieval on the GPU with dynamic block-max pruning and a shared global threshold: BM25 on MS MARCO at 39 μs&#x2F;query on a consumer GPU (14× the best exact baseline), SPLADE-v3 at 78 μs&#x2F;query, and nearly 150k queries&#x2F;s batched.</p><p class="digest-use"><span class="mono">use it now →</span> Swap it in for a CPU inverted index when an agent or RL rollout loop issues many BM25&#x2F;SPLADE queries; it scales past GPU memory by offloading postings to host memory.</p>
+    <div class="pub-links"><a class="chip-link" href="https:&#x2F;&#x2F;arxiv.org&#x2F;pdf&#x2F;2612.04332" target="_blank" rel="noopener">pdf</a><a class="chip-link" href="https:&#x2F;&#x2F;arxiv.org&#x2F;abs&#x2F;2612.04332" target="_blank" rel="noopener">arxiv</a><a class="chip-link" href="https:&#x2F;&#x2F;github.com&#x2F;seanmacavaney&#x2F;flash-retr" target="_blank" rel="noopener">code</a>
+    </div>
+  </div>
+</article>
+
+  </div>
+</section>
+<section class="year-group">
+  <h2 class="year mono">Agents &amp; agentic RL</h2>
+  <div class="pub-list">
+<article class="pub digest-paper has-figure reveal">
+  <div class="pub-venue">
+    <span class="venue-tag">arXiv 2026</span>
+  </div>
+  <div class="pub-body">
+    <h3 class="pub-title"><a href="https:&#x2F;&#x2F;arxiv.org&#x2F;pdf&#x2F;2612.02821" target="_blank" rel="noopener">DR Tulu 2: Scaling Simulated Environments for Deep Research Agents</a></h3>
+    <p class="pub-authors">Allen Institute for AI, University of Waterloo, University of Washington, Carnegie Mellon University</p><p class="pub-venue-full">arXiv preprint</p><p class="pub-tldr">DR-Anything co-designs research tasks, verifiers and a local search corpus from a document collection; local retrieval cuts search wait per rollout 233-fold with no sim-to-real gap, and DR-Tulu2-4B leads open deep research agents on 9 of 10 benchmarks.</p><p class="digest-use"><span class="mono">use it now →</span> For RL on search agents, build a local corpus expanded with the pages the agent is likely to query instead of paying for live web search during rollouts.</p>
+    <div class="pub-links"><a class="chip-link" href="https:&#x2F;&#x2F;arxiv.org&#x2F;pdf&#x2F;2612.02821" target="_blank" rel="noopener">pdf</a><a class="chip-link" href="https:&#x2F;&#x2F;arxiv.org&#x2F;abs&#x2F;2612.02821" target="_blank" rel="noopener">arxiv</a>
+    </div>
+  </div>
+  <figure class="digest-fig">
+    <a href="https:&#x2F;&#x2F;louisdo2108.github.io&#x2F;digest&#x2F;2026-w49&#x2F;dr-tulu-2.png" target="_blank" rel="noopener" title="Open full size">
+      <img src="https:&#x2F;&#x2F;louisdo2108.github.io&#x2F;digest&#x2F;2026-w49&#x2F;dr-tulu-2.png" alt="Figure 2: Overview of DR-Anything on a real example from building the Science environment, starting from a seed user que…" loading="lazy">
+    </a><figcaption>Figure 2: Overview of DR-Anything on a real example from building the Science environment, starting from a seed user query and a collection of scientific papers. <span class="digest-fig-src">Source: the paper · CC BY 4.0.</span></figcaption>
+  </figure>
+</article>
+
+  </div>
+</section>
+<section class="year-group">
+  <h2 class="year mono">Reinforcement learning</h2>
+  <div class="pub-list">
+<article class="pub digest-paper has-figure reveal">
+  <div class="pub-venue">
+    <span class="venue-tag">arXiv 2026</span>
+  </div>
+  <div class="pub-body">
+    <h3 class="pub-title"><a href="https:&#x2F;&#x2F;arxiv.org&#x2F;pdf&#x2F;2612.02448" target="_blank" rel="noopener">Sequence-Level Score Centering Stabilizes Off-Policy LLM Reinforcement Learning</a></h3>
+    <p class="pub-authors">Apple</p><p class="pub-venue-full">arXiv preprint</p><p class="pub-tldr">Extends score centering to sequence-level RL (Seq-TIS, GSPO, TOPR) to cancel drift from rollout&#x2F;trainer mismatch; zero collapses on Qwen3 4B–30B under quantized, noisy and stale samplers, +6.6 to +14.6 points over token-level centering, and about half the steps on a 30B MoE without routing replay.</p>
+    <div class="pub-links"><a class="chip-link" href="https:&#x2F;&#x2F;arxiv.org&#x2F;pdf&#x2F;2612.02448" target="_blank" rel="noopener">pdf</a><a class="chip-link" href="https:&#x2F;&#x2F;arxiv.org&#x2F;abs&#x2F;2612.02448" target="_blank" rel="noopener">arxiv</a>
+    </div>
+  </div>
+  <figure class="digest-fig">
+    <a href="https:&#x2F;&#x2F;louisdo2108.github.io&#x2F;digest&#x2F;2026-w49&#x2F;seqsc.png" target="_blank" rel="noopener" title="Open full size">
+      <img src="https:&#x2F;&#x2F;louisdo2108.github.io&#x2F;digest&#x2F;2026-w49&#x2F;seqsc.png" alt="Figure 3: Optional stopping turns sequence bounds into closed-form expected token weights, via stop-and-mask (GSPO) or s…" loading="lazy">
+    </a><figcaption>Figure 3: Optional stopping turns sequence bounds into closed-form expected token weights, via stop-and-mask (GSPO) or stop-and-clip (Seq-TIS, TOPR). <span class="digest-fig-src">Source: the paper.</span></figcaption>
+  </figure>
+</article>
+
+  </div>
+</section>
+<section class="year-group">
+  <h2 class="year mono">Multimodal reasoning</h2>
+  <div class="pub-list">
+<article class="pub digest-paper has-figure reveal">
+  <div class="pub-venue">
+    <span class="venue-tag">arXiv 2026</span>
+  </div>
+  <div class="pub-body">
+    <h3 class="pub-title"><a href="https:&#x2F;&#x2F;arxiv.org&#x2F;pdf&#x2F;2611.41696" target="_blank" rel="noopener">Platonic Reasoning: Open-World Multimodal Reasoning Without Training on Paired Data</a></h3>
+    <p class="pub-authors">Brown University</p><p class="pub-venue-full">arXiv preprint</p><p class="pub-tldr">Balestriero and LeCun align a text-only &#x27;Platonic JEPA&#x27; with a frozen modality encoder through one linear map fitted on a few pairs; with 10 pairs it answers open questions about simulations and captions sleep EEG better than fine-tuned Qwen3.8 and Gemma 4 VLMs.</p>
+    <div class="pub-links"><a class="chip-link" href="https:&#x2F;&#x2F;arxiv.org&#x2F;pdf&#x2F;2611.41696" target="_blank" rel="noopener">pdf</a><a class="chip-link" href="https:&#x2F;&#x2F;arxiv.org&#x2F;abs&#x2F;2611.41696" target="_blank" rel="noopener">arxiv</a>
+    </div>
+  </div>
+  <figure class="digest-fig">
+    <a href="https:&#x2F;&#x2F;louisdo2108.github.io&#x2F;digest&#x2F;2026-w49&#x2F;platonic-reasoning.png" target="_blank" rel="noopener" title="Open full size">
+      <img src="https:&#x2F;&#x2F;louisdo2108.github.io&#x2F;digest&#x2F;2026-w49&#x2F;platonic-reasoning.png" alt="Figure 2: Platonic Reasoning against fine-tuning a VLM: the baseline fine-tunes an open VLM on labeled pairs, while Plat…" loading="lazy">
+    </a><figcaption>Figure 2: Platonic Reasoning against fine-tuning a VLM: the baseline fine-tunes an open VLM on labeled pairs, while Platonic Reasoning decodes the frozen anchor through a Platonic JEPA. <span class="digest-fig-src">Source: the paper · CC BY 4.0.</span></figcaption>
+  </figure>
+</article>
+
+  </div>
+</section>
+
+<nav class="digest-pager mono small"><span></span>
+  <a href="https://louisdo2108.github.io/digest/">all weeks</a><a href="https:&#x2F;&#x2F;louisdo2108.github.io&#x2F;digest&#x2F;2026-w48&#x2F;">2026-W48 →</a>
+</nav>
+
+  </main>
+
+  <footer class="site-footer container">
+    <div class="footer-socials">
+      <a href="https:&#x2F;&#x2F;github.com&#x2F;LouisDo2108" aria-label="GitHub" title="GitHub" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.7 5.38-5.27 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg></a>
+      <a href="https:&#x2F;&#x2F;scholar.google.com&#x2F;citations?user=QFkhDJcAAAAJ&amp;hl=en" aria-label="Google Scholar" title="Google Scholar" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2 1 9l4 2.55V17c0 2.21 3.13 4 7 4s7-1.79 7-4v-5.45L21 10.3V16h2V9L12 2Zm0 2.37L19.3 9 12 13.63 4.7 9 12 4.37ZM7 12.82l5 3.18 5-3.18V17c0 .87-2 2-5 2s-5-1.13-5-2v-4.18Z"/></svg></a>
+      <a href="https:&#x2F;&#x2F;www.linkedin.com&#x2F;in&#x2F;louis-tuan-luc-huynh&#x2F;" aria-label="LinkedIn" title="LinkedIn" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg></a>
+      <a href="mailto:louisdo2108@gmail.com" aria-label="Email" title="Email"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M3 6.5h18v11H3zM3.5 7l8.5 6.5L20.5 7"/></svg></a>
+      <a href="https://louisdo2108.github.io/atom.xml" aria-label="Atom feed" title="Atom feed"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M5 11a8 8 0 0 1 8 8M5 5a14 14 0 0 1 14 14"/><circle cx="6" cy="18" r="1.4" fill="currentColor"/></svg></a>
+    </div>
+    <p class="footer-note">© 2026 Tuan-Luc Huynh · Built with <a href="https://www.getzola.org" target="_blank" rel="noopener">Zola</a> (Rust) · Dark by design.</p>
+  </footer>
+
+  <script src="https://louisdo2108.github.io/js/site.js?h=c26fd36aba48a5719de7" defer></script>
+</body>
+</html>
